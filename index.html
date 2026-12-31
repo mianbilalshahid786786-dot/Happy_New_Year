@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year 2027, My Friend</title>
+
+  <meta property="og:title" content="Happy New Year 2027, My Friend" />
+  <meta property="og:description" content="A little something to celebrate a new beginning..." />
+  <meta property="og:image" content="./photo1.jpg" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+  <audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
+
+  <main class="app">
+    <!-- Top Step Bar (00 - 07) + Music Button -->
+    <header class="topbar">
+      <div id="stepStrip" class="step-strip" aria-label="Page numbers"></div>
+      <button id="audioToggleBtn" class="music-circle" type="button" title="Toggle music" aria-label="Toggle music">
+        ♪
+      </button>
+    </header>
+
+    <!-- 00: Intro Page -->
+    <section class="screen active" data-step="0">
+      <div class="badge-circle">
+        <img id="badgeImg" src="./badge.png" alt="New Year 2027" />
+        <svg id="badgeFallbackSvg" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="#131c36" stroke="#f5c542" stroke-width="3" />
+          <text x="60" y="54" text-anchor="middle" fill="#ffe082" font-size="16" font-weight="700" font-family="Georgia, serif">HAPPY</text>
+          <text x="60" y="78" text-anchor="middle" fill="#f5c542" font-size="24" font-weight="800" font-family="Georgia, serif">2027</text>
+          <circle cx="28" cy="34" r="3" fill="#ffe082" />
+          <circle cx="92" cy="30" r="2.5" fill="#f5c542" />
+          <circle cx="88" cy="90" r="3" fill="#ffe082" />
+          <circle cx="32" cy="88" r="2" fill="#f5c542" />
+        </svg>
+      </div>
+
+      <p id="eyebrowText" class="eyebrow"></p>
+      <h1 id="introHeading"></h1>
+      <div class="gold-divider" aria-hidden="true">✦ ✦ ✦</div>
+      <p id="introSub1" class="subtext"></p>
+      <p id="introSub2" class="subtext muted-line"></p>
+
+      <button id="startBtn" class="btn-begin" type="button">Begin →</button>
+    </section>
+
+    <!-- 01: 4 Wish Balloons -->
+    <section class="screen" data-step="1">
+      <h2 id="balloonHeading"></h2>
+      <p id="balloonSub" class="subtext"></p>
+
+      <div id="balloonGrid" class="balloon-grid"></div>
+      <p id="balloonStatus" class="status-text">0 / 4 popped</p>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="toCandleBtn" class="btn btn-primary next-btn" type="button" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- 02: New Year Wish Candle -->
+    <section class="screen" data-step="2">
+      <h2 id="candleHeading"></h2>
+      <div class="candle-box">
+        <div id="flame" class="flame"></div>
+        <div class="candle"></div>
+        <button id="blowBtn" class="btn btn-secondary" type="button"></button>
+        <p id="wishMsg" class="status-text"></p>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="toMemoriesBtn" class="btn btn-primary next-btn" type="button" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- 03: Memories -->
+    <section class="screen" data-step="3">
+      <h2 id="memoriesHeading"></h2>
+      <div class="photo-card">
+        <img id="memoryImg" src="./photo1.jpg" alt="Memory photo" />
+        <p id="memoryCaption" class="caption"></p>
+      </div>
+
+      <div class="photo-controls">
+        <button id="prevPhotoBtn" class="btn btn-ghost" type="button">Prev Photo</button>
+        <span id="photoCounter" class="status-text">1 / 4</span>
+        <button id="nextPhotoBtn" class="btn btn-ghost" type="button">Next Photo</button>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button class="btn btn-primary next-btn" type="button">Read Letter</button>
+      </div>
+    </section>
+
+    <!-- 04: Interactive Envelope -> Letter -->
+    <section class="screen" data-step="4">
+      <div id="letterPill" class="letter-pill"></div>
+      <h2 id="envelopeHeading" class="envelope-heading"></h2>
+
+      <div id="envelopeStage" class="envelope-stage">
+        <button id="envelopeBtn" class="envelope-btn" type="button" aria-label="Tap the envelope to open">
+          <span class="envelope-back"></span>
+          <span class="envelope-paper-peek"></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal" aria-hidden="true">★</span>
+        </button>
+        <p id="envelopeHint" class="envelope-hint">Tap the envelope to open!</p>
+      </div>
+
+      <div id="letterCard" class="letter-card hidden-letter">
+        <h2 id="letterTitle"></h2>
+        <p id="letterBody" class="letter-body"></p>
+        <p id="letterSign" class="letter-sign"></p>
+        <button id="closeEnvelopeBtn" class="btn btn-ghost seal-again-btn" type="button">
+          Close Envelope
+        </button>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button class="btn btn-primary next-btn" type="button">Next</button>
+      </div>
+    </section>
+
+    <!-- 05: Bonus Wish / Dua Card -->
+    <section class="screen" data-step="5">
+      <p id="duaEyebrow" class="eyebrow"></p>
+      <h2 id="duaHeading"></h2>
+      <div class="letter-card center-card">
+        <p id="duaBody" class="letter-body"></p>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button class="btn btn-primary next-btn" type="button">Next</button>
+      </div>
+    </section>
+
+    <!-- 06: Little Reminder -->
+    <section class="screen" data-step="6">
+      <p id="reminderEyebrow" class="eyebrow"></p>
+      <h2 id="reminderHeading"></h2>
+      <div class="letter-card center-card">
+        <p id="reminderBody" class="letter-body"></p>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button class="btn btn-primary next-btn" type="button">Finale</button>
+      </div>
+    </section>
+
+    <!-- 07: Finale / Replay -->
+    <section class="screen" data-step="7">
+      <p id="finaleEyebrow" class="eyebrow"></p>
+      <h1 id="finaleHeading"></h1>
+      <p id="finaleSub" class="subtext"></p>
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="replayBtn" class="btn-begin" type="button">Replay ↺</button>
+      </div>
+    </section>
+
+    <footer class="audio-status">
+      <span id="audioLabel">Tap Begin to start music</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
